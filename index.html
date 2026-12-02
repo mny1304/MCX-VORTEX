@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark only" />
+  <meta name="google" content="notranslate" />
+  <title>MCX VORTEX // Interactive Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- بوم تمام‌صفحه شبیه‌ساز فیزیک و ذرات -->
+  <canvas id="vortex-canvas"></canvas>
+
+  <!-- دکمه بازگرداندن رابط کاربری در حالت سینمایی -->
+  <button id="restore-ui-btn" class="restore-btn glass hidden" title="Show Interface">👁</button>
+
+  <!-- نوار فرمان بالا -->
+  <header id="top-ui" class="top-bar glass">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <span class="logo-text notranslate">MCX <span class="badge">VORTEX</span></span>
+    </div>
+
+    <div class="controls">
+      <button id="hide-ui-btn" class="icon-btn" title="Cinema Mode (Hide UI)">⛶</button>
+      <button id="lang-toggle" class="icon-btn" title="Switch Language">
+        <span id="lang-label">FA</span>
+      </button>
+      <button id="eco-toggle" class="icon-btn grid-btn" title="MCX Ecosystem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="5" cy="5" r="2.2"/><circle cx="12" cy="5" r="2.2"/><circle cx="19" cy="5" r="2.2"/>
+          <circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/>
+          <circle cx="5" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- منوی ۹ نقطه‌ای اکوسیستم -->
+  <div id="eco-menu" class="eco-dropdown glass hidden">
+    <div class="eco-header" data-i18n="eco_title">MCX QUAD-CORE ECOSYSTEM</div>
+    <div class="eco-list">
+      <a href="https://mcx-core.pages.dev" class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX CORE</strong>
+          <span data-i18n="eco_core_desc">Identity & Live Telemetry</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <a href="#" class="eco-item active">
+        <div class="eco-info">
+          <strong class="notranslate">MCX VORTEX</strong>
+          <span data-i18n="eco_vortex_desc">Interactive & Generative Playground</span>
+        </div>
+        <span class="status online">ONLINE</span>
+      </a>
+      <div class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX LABS</strong>
+          <span data-i18n="eco_labs_desc">Model Arena & Tech Radar</span>
+        </div>
+        <span class="status building">NEXT</span>
+      </div>
+      <div class="eco-item">
+        <div class="eco-info">
+          <strong class="notranslate">MCX OMNI-HUB</strong>
+          <span data-i18n="eco_hub_desc">Infinite AI Models & Social PWA</span>
+        </div>
+        <span class="status building">QUEUED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- پنل کنترل فیزیک و ماژول‌های تعاملی -->
+  <main id="main-ui" class="container">
+    <!-- بخش اول: کنترلر موتور فیزیک -->
+    <section class="card glass physics-panel">
+      <div class="card-header">
+        <span class="card-title" data-i18n="sim_title">QUANTUM FIELD SIMULATOR</span>
+        <span class="hint-tag" data-i18n="sim_hint">TOUCH OR DRAG SCREEN</span>
+      </div>
+
+      <div class="mode-buttons">
+        <button class="mode-btn active" data-mode="singularity" data-i18n="mode_singularity">◉ SINGULARITY</button>
+        <button class="mode-btn" data-mode="supernova" data-i18n="mode_supernova">✦ SUPERNOVA</button>
+        <button class="mode-btn" data-mode="cyberwave" data-i18n="mode_wave">〰 CYBER WAVE</button>
+      </div>
+
+      <div class="sliders-row">
+        <div class="slider-group">
+          <label data-i18n="lbl_energy">FIELD ENERGY</label>
+          <input type="range" id="energy-slider" min="1" max="5" step="0.5" value="2.5" />
+        </div>
+        <div class="slider-group">
+          <label data-i18n="lbl_palette">SPECTRUM</label>
+          <button id="palette-btn" class="mini-btn" data-i18n="btn_spectrum">CYBER BLUE / PURPLE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش دوم: جعبه شگفتی روزانه -->
+    <section class="card glass mystery-card">
+      <div class="card-header">
+        <span class="card-title" data-i18n="mystery_title">DAILY MYSTERY DROP</span>
+        <span class="freq-tag notranslate">M.N.Y. 1304</span>
+      </div>
+      <div id="mystery-display" class="mystery-screen" data-i18n="mystery_placeholder">
+        [ ENCRYPTED TRANSMISSION READY — TAP DECRYPT ]
+      </div>
+      <div class="mystery-actions">
+        <button id="decrypt-btn" class="primary-btn" data-i18n="btn_decrypt">⚡ DECRYPT DROP</button>
+        <button id="copy-drop-btn" class="secondary-btn hidden" data-i18n="btn_copy">COPY</button>
+      </div>
+    </section>
+
+    <!-- بخش سوم: آرشیو دنیاسازی و پرونده‌های محرمانه -->
+    <section class="card glass lore-card">
+      <div class="card-header">
+        <span class="card-title" data-i18n="lore_title">CLASSIFIED WORLD ARCHIVES // LORE</span>
+        <span class="freq-tag" data-i18n="lore_tag">3 FILES</span>
+      </div>
+      <div id="lore-list" class="lore-list">
+        <!-- توسط vortex.js پر می‌شود -->
+      </div>
+    </section>
+  </main>
+
+  <script src="lang.js"></script>
+  <script src="vortex.js"></script>
+</body>
+</html>
